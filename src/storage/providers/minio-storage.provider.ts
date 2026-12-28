@@ -18,7 +18,7 @@ export class MinioStorageProvider implements StorageProvider {
 
   private readonly client: Client;
   private readonly bucket: string;
-  private readonly endpoint: string;
+  private readonly public_base_url: string;
 
   constructor(
     @Inject(appConfig.KEY)
@@ -46,7 +46,7 @@ export class MinioStorageProvider implements StorageProvider {
     });
 
     this.bucket = bucket;
-    this.endpoint = endpoint;
+    this.public_base_url = this.config.minioPublicUrl || endpoint;
   }
 
   async upload_object(args: StorageUploadArgs): Promise<{ key: string }> {
@@ -74,7 +74,7 @@ export class MinioStorageProvider implements StorageProvider {
   }
 
   get_public_url(key: string): string {
-    return join_url(this.endpoint, this.bucket, key);
+    return join_url(this.public_base_url, this.bucket, key);
   }
 }
 

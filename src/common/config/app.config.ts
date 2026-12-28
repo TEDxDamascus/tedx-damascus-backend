@@ -25,6 +25,16 @@ const envSchema = Joi.object({
   MINIO_BUCKET: Joi.string()
     .min(1)
     .when('STORAGE_DRIVER', { is: 'minio', then: Joi.required() }),
+  // Public base URL for links to MinIO objects. Uploads use MINIO_ENDPOINT.
+  MINIO_PUBLIC_URL: Joi.string()
+    .uri({ scheme: ['http', 'https'] })
+    .allow('')
+    .optional(),
+  // Prefix that MediaUrlSeeder replaces with MINIO_PUBLIC_URL on startup.
+  MINIO_OLD_PUBLIC_URL: Joi.string()
+    .uri({ scheme: ['http', 'https'] })
+    .allow('')
+    .optional(),
   JWT_SECRET: Joi.string().min(8).default('dev-secret-key'),
   JWT_EXPIRES_IN: Joi.string().min(2).default('7d'),
   PORT: Joi.number().port().default(3000),
@@ -60,6 +70,8 @@ function validateEnv(config: NodeJS.ProcessEnv) {
     MINIO_USERNAME: string;
     MINIO_PASSWORD: string;
     MINIO_BUCKET: string;
+    MINIO_PUBLIC_URL?: string;
+    MINIO_OLD_PUBLIC_URL?: string;
     JWT_SECRET: string;
     JWT_EXPIRES_IN: string;
     PORT: number;
@@ -89,6 +101,8 @@ export const appConfig = registerAs('app', () => {
     minioUsername: env.MINIO_USERNAME,
     minioPassword: env.MINIO_PASSWORD,
     minioBucket: env.MINIO_BUCKET,
+    minioPublicUrl: env.MINIO_PUBLIC_URL,
+    minioOldPublicUrl: env.MINIO_OLD_PUBLIC_URL,
     jwtSecret: env.JWT_SECRET,
     jwtExpiresIn: env.JWT_EXPIRES_IN,
     port: env.PORT,

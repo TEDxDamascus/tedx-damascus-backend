@@ -10,6 +10,7 @@ import { StorageProvider } from './providers/storage-provider.interface';
 import { SupabaseStorageProvider } from './providers/supabase-storage.provider';
 import { MinioStorageProvider } from './providers/minio-storage.provider';
 import { IsExistingMediaConstrain } from 'src/common/decorators/is-existing-media.decorator';
+import { MediaUrlSeeder } from '../database/seeders/media-url.seeder';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { IsExistingMediaConstrain } from 'src/common/decorators/is-existing-medi
     StorageService, IsExistingMediaConstrain,
     SupabaseStorageProvider,
     MinioStorageProvider,
+    MediaUrlSeeder,
     {
       provide: STORAGE_PROVIDER,
       inject: [appConfig.KEY, SupabaseStorageProvider, MinioStorageProvider],
